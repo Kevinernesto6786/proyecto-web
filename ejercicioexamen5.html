@@ -1,0 +1,14 @@
+<script>
+let inicio = parseInt(prompt("Ingresa el primer número:"));
+let fin = parseInt(prompt("Ingresa el segundo número:"));
+let primos = [];
+
+for (let i = inicio; i <= fin; i++) {
+  let esPrimo = i > 1;
+  for (let j = 2; j <= Math.sqrt(i); j++) {
+    if (i % j === 0) esPrimo = false;
+  }
+  if (esPrimo) primos.push(i);
+}
+alert(`Los números primos entre ${inicio} y ${fin} son: ${primos.join(", ")}`);
+</script>

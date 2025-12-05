@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Web - Ejercicios JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .instructions {
+            background: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: block;
+            padding: 12px 20px;
+            background-color: #f8f9fa;
+            color: #495057;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2575fc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.3);
+        }
+        
+        .btn-basic {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-conditional {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .btn-intermediate {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-logical {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+        
+        .btn-switch {
+            background: linear-gradient(135deg, #f39c12, #d35400);
+            color: white;
+        }
+        
+        .btn-loops {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+            color: white;
+        }
+        
+        .btn-functions {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+        }
+        
+        .btn-dates {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+        }
+        
+        .btn-arrays {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+        }
+        
+        .btn-math {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        
+        .btn-strings {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+        }
+        
+        .btn-forms {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: white;
+        }
+        
+        .btn-advanced {
+            background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .exercise-counter {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+        
+        /* Estilos para la sección de ejercicios avanzados */
+        .exercise-group {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #2575fc;
+        }
+        
+        .group-title {
+            color: #2575fc;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .exercises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .exercise-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-number {
+            background: #2575fc;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .exercise-filename {
+            color: #6c757d;
+            font-size: 0.8rem;
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+        
+        .exercise-title {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-description {
+            color: #6c757d;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .nav-tab {
+            padding: 10px 20px;
+            background: white;
+            color: #495057;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-tab:hover {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .nav-tab.active {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Portafolio Web - Ejercicios JavaScript</h1>
+            <p class="subtitle">Actividades y ejercicios del curso de Aplicaciones Web</p>
+            <div class="student-info">
+                <div class="info-item">Alumno: Kevin Delgado</div>
+                <div class="info-item">Matrícula: 231189</div>
+                <div class="info-item">Grupo: 4-B</div>
+                <div class="info-item">Materia: Aplicaciones Web</div>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="instructions">
+                <p><strong>Instrucciones:</strong> Selecciona una categoría para ver los ejercicios. Haz clic en cualquier ejercicio para abrirlo en una nueva pestaña.</p>
+            </div>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="showSection('basicos')">Ejercicios Básicos</div>
+                <div class="nav-tab" onclick="showSection('condicionales')">Condicionales</div>
+                <div class="nav-tab" onclick="showSection('intermedios')">Intermedios</div>
+                <div class="nav-tab" onclick="showSection('logicos')">Operadores Lógicos</div>
+                <div class="nav-tab" onclick="showSection('switch')">Estructuras Switch</div>
+                <div class="nav-tab" onclick="showSection('bucles')">Bucles</div>
+                <div class="nav-tab" onclick="showSection('funciones')">Funciones</div>
+                <div class="nav-tab" onclick="showSection('avanzados')">Ejercicios Avanzados</div>
+            </div>
+            
+            <!-- SECCIÓN EJERCICIOS BÁSICOS -->
+            <div id="basicos" class="section active">
+                <div class="categories">
+                    <div class="category">
+                        <h2><span class="exercise-counter">1</span> Ejercicios Básicos</h2>
+                        <div class="buttons">
+                            <a href="Prob2.html" class="btn btn-basic" target="_blank">Mostrar Nombre y Edad</a>
+                            <a href="Prob3.html" class="btn btn-basic" target="_blank">Variables y Valores</a>
+                            <a href="Prob5e4.html" class="btn btn-basic" target="_blank">Total a Pagar</a>
+                            <a href="Prob5e2.html" class="btn btn-basic" target="_blank">Suma y Producto (2+2)</a>
+                            <a href="Prob5e3.html" class="btn btn-basic" target="_blank">Suma y Producto de 4 Números</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN CONDICIONALES -->
+            <div id="condicionales" class="section">
+                <div class="categories">
+                    <div class="category">
+                        <h2><span class="exercise-counter">2</span> Ejercicios con Condicionales</h2>
+                        <div class="buttons">
+                            <a href="Prob6e2.html" class="btn btn-conditional" target="_blank">Verificación de Claves</a>
+                            <a href="Prob6e1.html" class="btn btn-conditional" target="_blank">Promedio de Notas</a>
+                            <a href="Prob7e1.html" class="btn btn-conditional" target="_blank">Comparación de Números</a>
+                            <a href="Prob7e2.html" class="btn btn-conditional" target="_blank">Promedio de 3 Notas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN INTERMEDIOS -->
+            <div id="intermedios" class="section">
+                <div class="categories">
+                    <div class="category">
+                        <h2><span class="exercise-counter">3</span> Ejercicios Intermedios</h2>
+                        <div class="buttons">
+                            <a href="Prob7e3.html" class="btn btn-intermediate" target="_blank">Dígitos de un Número</a>
+                            <a href="Prob8e1.html" class="btn btn-intermediate" target="_blank">Número Mayor de 3</a>
+                            <a href="Prob8e2.html" class="btn btn-intermediate" target="_blank">Positivo, Negativo o Cero</a>
+                            <a href="Prob8e3.html" class="btn btn-intermediate" target="_blank">Cantidad de Cifras</a>
+                            <a href="Prob8e4.html" class="btn btn-intermediate" target="_blank">Nivel de Postulante</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN OPERADORES LÓGICOS -->
+            <div id="logicos" class="section">
+                <div class="categories">
+                    <div class="category">
+                        <h2><span class="exercise-counter">4</span> Ejercicios con Operadores Lógicos</h2>
+                        <div class="buttons">
+                            <a href="Prob9e1.html" class="btn btn-logical" target="_blank">Fecha de Navidad</a>
+                            <a href="Prob9e2.html" class="btn btn-logical" target="_blank">Tres Números Iguales</a>
+                            <a href="Prob9e3.html" class="btn btn-logical" target="_blank">Todos Menores a 10</a>
+                            <a href="Prob9e4.html" class="btn btn-logical" target="_blank">Coordenadas Cuadrantes</a>
+                            <a href="Prob9e5.html" class="btn btn-logical" target="_blank">Aumento de Sueldo</a>
+                            <a href="Prob10.html" class="btn btn-logical" target="_blank">Alguno Menor a 10</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN ESTRUCTURAS SWITCH -->
+            <div id="switch" class="section">
+                <div class="exercise-group">
+                    <h2 class="group-title">Estructuras Switch</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 11</div>
+                                <div class="exercise-filename">Prob11.html</div>
+                            </div>
+                            <h3 class="exercise-title">Traductor Español-Inglés</h3>
+                            <p class="exercise-description">Traduce palabras del español al inglés usando estructura switch (casa, mesa, perro, gato).</p>
+                            <a href="Prob11.html" class="btn btn-switch" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN BUCLES -->
+            <div id="bucles" class="section">
+                <!-- Grupo 12 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 12 - Bucles While Básicos</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 12.1</div>
+                                <div class="exercise-filename">Prob12e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Serie de 11 en 11</h3>
+                            <p class="exercise-description">Genera una serie numérica incrementando de 11 en 11 (25 términos).</p>
+                            <a href="Prob12e1.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 12.2</div>
+                                <div class="exercise-filename">Prob12e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Múltiplos de 8</h3>
+                            <p class="exercise-description">Muestra todos los múltiplos de 8 hasta el 500.</p>
+                            <a href="Prob12e2.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 13 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 13 - Bucles While con Condiciones</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.1</div>
+                                <div class="exercise-filename">Prob13e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Contador de Notas</h3>
+                            <p class="exercise-description">Cuenta la cantidad de alumnos con notas mayores o iguales a 7 y menores a 7.</p>
+                            <a href="Prob13e1.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.2</div>
+                                <div class="exercise-filename">Prob13e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Altura Promedio</h3>
+                            <p class="exercise-description">Calcula la altura promedio de cinco personas ingresadas.</p>
+                            <a href="Prob13e2.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.3</div>
+                                <div class="exercise-filename">Prob13e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Análisis de Sueldos</h3>
+                            <p class="exercise-description">Analiza sueldos de empleados y calcula gastos totales.</p>
+                            <a href="Prob13e3.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.4</div>
+                                <div class="exercise-filename">Prob13e4.html</div>
+                            </div>
+                            <h3 class="exercise-title">Serie de 5 en 5</h3>
+                            <p class="exercise-description">Genera una serie numérica incrementando de 5 en 5.</p>
+                            <a href="Prob13e4.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.5</div>
+                                <div class="exercise-filename">Prob13e5.html</div>
+                            </div>
+                            <h3 class="exercise-title">Múltiplos de 10</h3>
+                            <p class="exercise-description">Muestra todos los múltiplos de 10 hasta el 1500.</p>
+                            <a href="Prob13e5.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.6</div>
+                                <div class="exercise-filename">Prob13e6.html</div>
+                            </div>
+                            <h3 class="exercise-title">Comparación de Listas</h3>
+                            <p class="exercise-description">Compara los valores acumulados de dos listas de números.</p>
+                            <a href="Prob13e6.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 13.7</div>
+                                <div class="exercise-filename">Prob13e7.html</div>
+                            </div>
+                            <h3 class="exercise-title">Contador Pares/Impares</h3>
+                            <p class="exercise-description">Cuenta la cantidad de valores pares e impares ingresados.</p>
+                            <a href="Prob13e7.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 14 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 14 - Bucles Do-While</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 14.1</div>
+                                <div class="exercise-filename">Prob14e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Acumulador de Valores</h3>
+                            <p class="exercise-description">Acumulador de valores con validación. Permite ingresar números hasta que se ingrese 1.</p>
+                            <a href="Prob14e1.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 14.2</div>
+                                <div class="exercise-filename">Prob14e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Sistema de Cuentas Bancarias</h3>
+                            <p class="exercise-description">Analiza cuentas bancarias y clasifica saldos (acreedor, deudor o nulo).</p>
+                            <a href="Prob14e2.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 14.3</div>
+                                <div class="exercise-filename">Prob14e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Sistema de Censo</h3>
+                            <p class="exercise-description">Realiza un censo de personas clasificando por sexo y edad.</p>
+                            <a href="Prob14e3.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 15 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 15 - Bucles For</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.1</div>
+                                <div class="exercise-filename">Prob15e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Cálculo de Superficies</h3>
+                            <p class="exercise-description">Calcula superficies de triángulos y cuenta los mayores a 12.</p>
+                            <a href="Prob15e1.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.2</div>
+                                <div class="exercise-filename">Prob15e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Suma de Últimos Valores</h3>
+                            <p class="exercise-description">Suma los últimos 5 valores de 10 números ingresados.</p>
+                            <a href="Prob15e2.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.3</div>
+                                <div class="exercise-filename">Prob15e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Tabla del 5</h3>
+                            <p class="exercise-description">Muestra la tabla de multiplicar del 5 (del 5 al 50).</p>
+                            <a href="Prob15e3.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.4</div>
+                                <div class="exercise-filename">Prob15e4.html</div>
+                            </div>
+                            <h3 class="exercise-title">Tabla de Multiplicar</h3>
+                            <p class="exercise-description">Genera la tabla de multiplicar de un número (primeros 12 términos).</p>
+                            <a href="Prob15e4.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.5</div>
+                                <div class="exercise-filename">Prob15e5.html</div>
+                            </div>
+                            <h3 class="exercise-title">Clasificación de Triángulos</h3>
+                            <p class="exercise-description">Clasifica triángulos por tipo y cuenta cuál tipo tiene menor cantidad.</p>
+                            <a href="Prob15e5.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.6</div>
+                                <div class="exercise-filename">Prob15e6.html</div>
+                            </div>
+                            <h3 class="exercise-title">Coordenadas y Cuadrantes</h3>
+                            <p class="exercise-description">Cuenta puntos en cada cuadrante del plano cartesiano.</p>
+                            <a href="Prob15e6.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.7</div>
+                                <div class="exercise-filename">Prob15e7.html</div>
+                            </div>
+                            <h3 class="exercise-title">Análisis de Valores</h3>
+                            <p class="exercise-description">Analiza valores: negativos, positivos, múltiplos de 15 y suma de pares.</p>
+                            <a href="Prob15e7.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 15.8</div>
+                                <div class="exercise-filename">Prob15e8.html</div>
+                            </div>
+                            <h3 class="exercise-title">Promedio de Edades por Turno</h3>
+                            <p class="exercise-description">Calcula promedios de edades por turno y determina cuál tiene mayor promedio.</p>
+                            <a href="Prob15e8.html" class="btn btn-loops" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN FUNCIONES -->
+            <div id="funciones" class="section">
+                <!-- Ejercicio 16 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Ejercicio 16 - Funciones Básicas</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 16</div>
+                                <div class="exercise-filename">Prob16.html</div>
+                            </div>
+                            <h3 class="exercise-title">Mostrar Rango</h3>
+                            <p class="exercise-description">Función que muestra todos los números en un rango dado.</p>
+                            <a href="Prob16.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 17 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 17 - Funciones con Parámetros</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 17.1</div>
+                                <div class="exercise-filename">Prob17e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Encontrar el Menor</h3>
+                            <p class="exercise-description">Función que encuentra el menor de tres números enteros.</p>
+                            <a href="Prob17e1.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 17.2</div>
+                                <div class="exercise-filename">Prob17e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Ordenar Números</h3>
+                            <p class="exercise-description">Función que ordena tres números de menor a mayor.</p>
+                            <a href="Prob17e2.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 18 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 18 - Funciones Básicas</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 18.3</div>
+                                <div class="exercise-filename">Prob18e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Contar Dígitos</h3>
+                            <p class="exercise-description">Función que retorna la cantidad de dígitos de un número entero positivo de hasta 5 dígitos.</p>
+                            <a href="Prob18e3.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 18.4</div>
+                                <div class="exercise-filename">Prob18e4.html</div>
+                            </div>
+                            <h3 class="exercise-title">Promedio de Tres Números</h3>
+                            <p class="exercise-description">Función que recibe tres enteros y retorna su promedio.</p>
+                            <a href="Prob18e4.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 18.5</div>
+                                <div class="exercise-filename">Prob18e5.html</div>
+                            </div>
+                            <h3 class="exercise-title">Suma de 5 Valores</h3>
+                            <p class="exercise-description">Función que solicita la carga de 5 valores por teclado y retorna su suma.</p>
+                            <a href="Prob18e5.html" class="btn btn-functions" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN EJERCICIOS AVANZADOS -->
+            <div id="avanzados" class="section">
+                <!-- Grupo 20 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 20 - Manejo de Fechas</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 20.1</div>
+                                <div class="exercise-filename">Prob20e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Cuatrimestre Actual</h3>
+                            <p class="exercise-description">Determina en qué cuatrimestre del año nos encontramos según la fecha actual.</p>
+                            <a href="Prob20e1.html" class="btn btn-dates" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 20.2</div>
+                                <div class="exercise-filename">Prob20e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Fecha en Texto</h3>
+                            <p class="exercise-description">Muestra la fecha actual en formato de texto completo (día, mes y año).</p>
+                            <a href="Prob20e2.html" class="btn btn-dates" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 21 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 21 - Trabajo con Vectores</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 21.1</div>
+                                <div class="exercise-filename">Prob21e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Operaciones con Vector</h3>
+                            <p class="exercise-description">Realiza diversas operaciones con un vector: suma total, suma de mayores a 36 y cantidad de mayores a 50.</p>
+                            <a href="Prob21e1.html" class="btn btn-arrays" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 21.2</div>
+                                <div class="exercise-filename">Prob21e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Suma de Vectores</h3>
+                            <p class="exercise-description">Carga dos vectores y calcula su suma componente a componente.</p>
+                            <a href="Prob21e2.html" class="btn btn-arrays" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 22 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 22 - Operaciones Matemáticas</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 22.1</div>
+                                <div class="exercise-filename">Prob22e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Elevar al Cubo</h3>
+                            <p class="exercise-description">Calcula el cubo de un número ingresado por el usuario.</p>
+                            <a href="Prob22e1.html" class="btn btn-math" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 22.2</div>
+                                <div class="exercise-filename">Prob22e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Raíz Cuadrada</h3>
+                            <p class="exercise-description">Calcula la raíz cuadrada de un número ingresado por el usuario.</p>
+                            <a href="Prob22e2.html" class="btn btn-math" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 23 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 23 - Manipulación de Cadenas</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.1</div>
+                                <div class="exercise-filename">Prob23e1.html</div>
+                            </div>
+                            <h3 class="exercise-title">Contador de Nombres</h3>
+                            <p class="exercise-description">Cuenta la cantidad de nombres ingresados hasta que se ingresa "Fin".</p>
+                            <a href="Prob23e1.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.2</div>
+                                <div class="exercise-filename">Prob23e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Contador (Case Insensitive)</h3>
+                            <p class="exercise-description">Cuenta nombres sin distinguir entre mayúsculas y minúsculas.</p>
+                            <a href="Prob23e2.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.3</div>
+                                <div class="exercise-filename">Prob23e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Buscar Palabra</h3>
+                            <p class="exercise-description">Verifica si una palabra está contenida en una frase y muestra su posición.</p>
+                            <a href="Prob23e3.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.4</div>
+                                <div class="exercise-filename">Prob23e4.html</div>
+                            </div>
+                            <h3 class="exercise-title">Palíndromo</h3>
+                            <p class="exercise-description">Verifica si una palabra o frase se lee igual en ambas direcciones.</p>
+                            <a href="Prob23e4.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.5</div>
+                                <div class="exercise-filename">Prob23e5.html</div>
+                            </div>
+                            <h3 class="exercise-title">Verificar Email</h3>
+                            <p class="exercise-description">Comprueba si un email contiene el carácter @.</p>
+                            <a href="Prob23e5.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.6</div>
+                                <div class="exercise-filename">Prob23e6.html</div>
+                            </div>
+                            <h3 class="exercise-title">Análisis de Frase</h3>
+                            <p class="exercise-description">Realiza múltiples análisis sobre una frase: mitad inicial, último carácter, inverso, separación con guiones y conteo de vocales.</p>
+                            <a href="Prob23e6.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 23.7</div>
+                                <div class="exercise-filename">Prob23e7.html</div>
+                            </div>
+                            <h3 class="exercise-title">Separar Frase</h3>
+                            <p class="exercise-description">Separa una frase en líneas diferentes cada vez que encuentra un espacio.</p>
+                            <a href="Prob23e7.html" class="btn btn-strings" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 24-26 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 24-26 - Formularios e Interacción</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 24</div>
+                                <div class="exercise-filename">Prob24.html</div>
+                            </div>
+                            <h3 class="exercise-title">Botones con Alert</h3>
+                            <p class="exercise-description">Tres botones que muestran diferentes mensajes de alerta al hacer clic.</p>
+                            <a href="Prob24.html" class="btn btn-forms" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 25.2</div>
+                                <div class="exercise-filename">Prob25e2.html</div>
+                            </div>
+                            <h3 class="exercise-title">Comparar Números</h3>
+                            <p class="exercise-description">Compara dos números ingresados y muestra cuál es el mayor.</p>
+                            <a href="Prob25e2.html" class="btn btn-forms" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 25.3</div>
+                                <div class="exercise-filename">Prob25e3.html</div>
+                            </div>
+                            <h3 class="exercise-title">Concatenar Nombres</h3>
+                            <p class="exercise-description">Concatena el nombre y apellido ingresados en un formulario.</p>
+                            <a href="Prob25e3.html" class="btn btn-forms" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 26</div>
+                                <div class="exercise-filename">Prob26.html</div>
+                            </div>
+                            <h3 class="exercise-title">Verificar Claves</h3>
+                            <p class="exercise-description">Verifica si dos claves ingresadas en un formulario son iguales.</p>
+                            <a href="Prob26.html" class="btn btn-forms" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grupo 28-42 -->
+                <div class="exercise-group">
+                    <h2 class="group-title">Grupo 28-42 - Ejemplos Avanzados</h2>
+                    <div class="exercises-container">
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 28</div>
+                                <div class="exercise-filename">Prob28.html</div>
+                            </div>
+                            <h3 class="exercise-title">Checkboxes Deportes</h3>
+                            <p class="exercise-description">Formulario con checkboxes para seleccionar deportes. Al hacer clic en "Controlar", muestra los deportes seleccionados.</p>
+                            <a href="Prob28.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 29</div>
+                                <div class="exercise-filename">Prob29.html</div>
+                            </div>
+                            <h3 class="exercise-title">Verificación de Edad</h3>
+                            <p class="exercise-description">Verificación de mayoría de edad mediante botones de radio. Muestra un mensaje diferente según la selección.</p>
+                            <a href="Prob29.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 30</div>
+                                <div class="exercise-filename">Prob30.html</div>
+                            </div>
+                            <h3 class="exercise-title">Formulario de Contacto</h3>
+                            <p class="exercise-description">Formulario de contacto que recoge nombre, email y comentarios, luego los muestra en una alerta.</p>
+                            <a href="Prob30.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 31</div>
+                                <div class="exercise-filename">Prob31.html</div>
+                            </div>
+                            <h3 class="exercise-title">Validación de Contraseña</h3>
+                            <p class="exercise-description">Validación de longitud de contraseña. Verifica que tenga entre 7 y 20 caracteres al perder el foco del campo.</p>
+                            <a href="Prob31.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 32</div>
+                                <div class="exercise-filename">Prob32.html</div>
+                            </div>
+                            <h3 class="exercise-title">Tabla de Servicios</h3>
+                            <p class="exercise-description">Tabla con enlaces a servicios de email que cambian de color al pasar el mouse sobre ellos.</p>
+                            <a href="Prob32.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 33</div>
+                                <div class="exercise-filename">Prob33.html</div>
+                            </div>
+                            <h3 class="exercise-title">Alerta de Carga</h3>
+                            <p class="exercise-description">Muestra una alerta cuando la página se ha cargado completamente.</p>
+                            <a href="Prob33.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 34</div>
+                                <div class="exercise-filename">Prob34.html</div>
+                            </div>
+                            <h3 class="exercise-title">Ventana Emergente</h3>
+                            <p class="exercise-description">Abre una ventana emergente de dimensiones específicas (600x300 píxeles).</p>
+                            <a href="Prob34.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 35</div>
+                                <div class="exercise-filename">Prob35.html</div>
+                            </div>
+                            <h3 class="exercise-title">Redirección Aleatoria</h3>
+                            <p class="exercise-description">Redirecciona aleatoriamente a uno de tres servicios de email (Outlook, Yahoo o Gmail).</p>
+                            <a href="Prob35.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 37</div>
+                                <div class="exercise-filename">Prob37.html</div>
+                            </div>
+                            <h3 class="exercise-title">Ventana Completa</h3>
+                            <p class="exercise-description">Abre una ventana emergente que ocupa todo el ancho disponible y la mitad de la altura de la pantalla.</p>
+                            <a href="Prob37.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 38</div>
+                                <div class="exercise-filename">Prob38.html</div>
+                            </div>
+                            <h3 class="exercise-title">Verificar Cookies</h3>
+                            <p class="exercise-description">Verifica si las cookies están habilitadas en el navegador y muestra un mensaje correspondiente.</p>
+                            <a href="Prob38.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 40</div>
+                                <div class="exercise-filename">Prob40.html</div>
+                            </div>
+                            <h3 class="exercise-title">Clase Suma</h3>
+                            <p class="exercise-description">Implementación de una clase Suma con métodos para establecer valores y calcular resultados.</p>
+                            <a href="Prob40.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 41</div>
+                                <div class="exercise-filename">Prob41.html</div>
+                            </div>
+                            <h3 class="exercise-title">Sistema de Personas</h3>
+                            <p class="exercise-description">Sistema de personas y empresas que verifica quiénes pueden entrar según su edad (tope de 60 años).</p>
+                            <a href="Prob41.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                        
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <div class="exercise-number">Ejercicio 42</div>
+                                <div class="exercise-filename">Prob42.html</div>
+                            </div>
+                            <h3 class="exercise-title">Array de Personas</h3>
+                            <p class="exercise-description">Array de objetos Persona con método para imprimir y búsqueda de personas con mayor edad.</p>
+                            <a href="Prob42.html" class="btn btn-advanced" target="_blank">Abrir Ejercicio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 - Portafolio Web - Kevin Delgado - Universidad Tecnológica de Aguascalientes</p>
+            <p>Total de ejercicios: 54 organizados en 8 categorías</p>
+        </footer>
+    </div>
+
+    <script>
+        // Función para mostrar secciones
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar pestañas activas
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Marcar la pestaña actual como activa
+            event.target.classList.add('active');
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Efecto de carga de la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const categories = document.querySelectorAll('.category');
+            
+            categories.forEach((category, index) => {
+                category.style.opacity = '0';
+                category.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    category.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    category.style.opacity = '1';
+                    category.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Efecto hover mejorado para botones
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

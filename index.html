@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 4 - Desarrollo Web Avanzado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Variables CSS para colores y estilos --- */
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #3182ce;
+            --accent-light: #63b3ed;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --gray: #718096;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Nav --- */
+        nav {
+            background: rgba(26, 32, 44, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--light);
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+        }
+
+        nav a.active { color: var(--accent); }
+
+        /* --- Main --- */
+        main {
+            flex: 1;
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(45, 55, 72, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            color: var(--accent-light);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-section p,
+        .content-section li {
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        ul { margin-left: 1.5rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>UNIDAD 4 - DESARROLLO WEB AVANZADO</h1>
+        <p>Tecnologías modernas, frameworks y herramientas para el desarrollo web profesional</p>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-code"></i> DevWeb</div>
+            <div class="nav-links">
+                <a href="Index.html">Inicio</a>
+                <a href="Unidad1.html">Unidad 1</a>
+                <a href="Unidad2.html">Unidad 2</a>
+                <a href="Unidad3.html">Unidad 3</a>
+                <a href="unidad4.html" class="active">Unidad 4</a>
+                <a href="#"><i class="fas fa-user"></i> Cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- NUEVA SECCIÓN: CONTENIDO ACADÉMICO -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-graduation-cap"></i> Contenido Académico de la Asignatura
+            </h2>
+
+            <h3>✔ Propósito de aprendizaje</h3>
+            <p>El estudiante desarrollará aplicaciones web con acceso a base de datos implementando programación orientada a objetos, para su publicación y distribución en internet.</p><br>
+
+            <h3>✔ Competencia a la que contribuye</h3>
+            <p>Desarrollar soluciones tecnológicas multiplataforma de software web y móvil utilizando programación orientada a objetos, frameworks, bases de datos, estándares de calidad y diseño para resolver problemas del sector productivo.</p><br>
+
+            <h3>✔ Funciones</h3>
+            <p>Diseñar soluciones tecnológicas web y móviles utilizando análisis, algoritmos eficientes, estructuras de datos, patrones de diseño, bases de datos, UX y metodologías de desarrollo.</p><br>
+
+            <h3>✔ Capacidades</h3>
+            <p>Realizar el diseño funcional y arquitectónico de la aplicación usando herramientas, estructuras de datos y patrones de diseño.</p><br>
+
+            <h3>✔ Criterios de desempeño</h3>
+            <ul>
+                <li>Definición de funcionalidades y estructura modular de la aplicación.</li>
+                <li>Descripción de los pasos para que los usuarios ejecuten tareas.</li>
+                <li>Especificación de reglas de negocio y lógica interna.</li>
+                <li>Identificación de arquitectura y patrones de diseño.</li>
+                <li>Identificación de componentes y servicios de la aplicación.</li>
+                <li>Selección de tecnologías y frameworks a utilizar.</li>
+            </ul><br>
+
+            <h3>✔ ¿Dudas o preguntas?</h3>
+            <p>Puedes enviar correo a: <strong>kevin@.edu.mx</strong></p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025Desarrollo Web — Universidad Tecnológica</p>
+    </footer>
+
+</body>
+</html>

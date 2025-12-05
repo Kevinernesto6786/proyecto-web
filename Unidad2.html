@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Web - Kevin Delgado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .info-item {
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .activity-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 120px;
+        }
+        
+        .activity-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+            background: #3498db;
+            color: white;
+        }
+        
+        .activity-btn.active {
+            background: #2c3e50;
+            color: white;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .btn-text {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .activity-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .activity-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+        
+        .activity-placeholder h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .activity-placeholder p {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .exercise-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            color: #2c3e50;
+        }
+        
+        .instructions {
+            background: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: block;
+            padding: 12px 20px;
+            background-color: #f8f9fa;
+            color: #495057;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .btn:hover {
+            background-color: #2575fc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.3);
+        }
+        
+        .magazines-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .magazine-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .magazine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .magazine-header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .magazine-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .magazine-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .magazine-content {
+            padding: 30px;
+        }
+        
+        .magazine-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .topics-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .topics-list li {
+            margin-bottom: 8px;
+            color: #444;
+        }
+        
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .btn-css {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-css:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        .btn-js {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+        
+        .btn-js:hover {
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .activities-grid, .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .magazines-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .magazine-card {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tab {
+                min-width: 100px;
+                padding: 12px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+            
+            .tab {
+                min-width: 80px;
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Portafolio Web - Kevin Delgado</h1>
+            <p class="subtitle">Actividades, ejercicios y proyectos del curso de Aplicaciones Web</p>
+            <div class="student-info">
+                <div class="info-item">Alumno: Kevin Ernesto Delgado Díaz</div>
+                <div class="info-item">Matrícula: 231189</div>
+                <div class="info-item">Grupo: 4-B</div>
+                <div class="info-item">Materia: Aplicaciones Web</div>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Instrucciones:</strong> Selecciona una categoría en las pestañas y luego haz clic en cualquier ejercicio para verlo en esta misma página.</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="actividades">Actividades CSS</button>
+            <button class="tab" data-tab="ejercicios">Ejercicios JS</button>
+            <button class="tab" data-tab="revistas">Revistas</button>
+        </div>
+        
+        <!-- Pestaña de Actividades CSS -->
+        <div class="tab-content active" id="actividades">
+            <div class="activities-grid">
+                <button class="activity-btn" data-target="ejercicio2">
+                    <div class="btn-icon">🎨</div>
+                    <div class="btn-text">Ejercicio 2<br>Estilos en línea</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio3">
+                    <div class="btn-icon">🌈</div>
+                    <div class="btn-text">Ejercicio 3<br>Colores de fondo</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio4">
+                    <div class="btn-icon">🔤</div>
+                    <div class="btn-text">Ejercicio 4<br>Propiedades de fuentes</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio5">
+                    <div class="btn-icon">👥</div>
+                    <div class="btn-text">Ejercicio 5<br>Agrupación de elementos</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio6">
+                    <div class="btn-icon">📝</div>
+                    <div class="btn-text">Ejercicio 6<br>Reglas múltiples</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio7">
+                    <div class="btn-icon">✏️</div>
+                    <div class="btn-text">Ejercicio 7<br>Propiedades de texto</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio8">
+                    <div class="btn-icon">🔠</div>
+                    <div class="btn-text">Ejercicio 8<br>Propiedades de texto</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio9">
+                    <div class="btn-icon">🧬</div>
+                    <div class="btn-text">Ejercicio 9<br>Herencia de estilos</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio10">
+                    <div class="btn-icon">🔍</div>
+                    <div class="btn-text">Ejercicio 10<br>Estilos por contexto</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio11">
+                    <div class="btn-icon">🗄️</div>
+                    <div class="btn-text">Ejercicio 11<br>Base de datos</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio12">
+                    <div class="btn-icon">☕</div>
+                    <div class="btn-text">Ejercicio 12<br>Java</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio13">
+                    <div class="btn-icon">🐬</div>
+                    <div class="btn-text">Ejercicio 13<br>MySQL</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio14">
+                    <div class="btn-icon">📌</div>
+                    <div class="btn-text">Ejercicio 14<br>Títulos</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio15">
+                    <div class="btn-icon">🔲</div>
+                    <div class="btn-text">Ejercicio 15<br>Bordes CSS</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio16">
+                    <div class="btn-icon">🖼️</div>
+                    <div class="btn-text">Ejercicio 16<br>Título con fondo</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio17">
+                    <div class="btn-icon">📄</div>
+                    <div class="btn-text">Ejercicio 17<br>Títulos con borde</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio18">
+                    <div class="btn-icon">🔢</div>
+                    <div class="btn-text">Ejercicio 18<br>Listas ordenadas</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio18_2">
+                    <div class="btn-icon">•</div>
+                    <div class="btn-text">Ejercicio 18.2<br>Listas no ordenadas</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio19">
+                    <div class="btn-icon">🖼️</div>
+                    <div class="btn-text">Ejercicio 19<br>Fondo de imagen</div>
+                </button>
+                
+                <button class="activity-btn" data-target="ejercicio20">
+                    <div class="btn-icon">📄</div>
+                    <div class="btn-text">Ejercicio 20<br>CSS externo</div>
+                </button>
+            </div>
+            
+            <div class="activity-content">
+                <div class="activity-placeholder">
+                    <h2>Selecciona un ejercicio</h2>
+                    <p>Haz clic en cualquiera de los botones de arriba para ver el ejercicio correspondiente en esta área.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pestaña de Ejercicios JS -->
+        <div class="tab-content" id="ejercicios">
+            <div class="categories">
+                <div class="category">
+                    <h2>Ejercicios Básicos</h2>
+                    <div class="buttons">
+                        <a href="perimetro.html" class="Perímetro" target="_blank">Perímetro de un Cuadrado</a>
+                        <a href="totalapagar.html" class="sumaproducto4" target="_blank">Total a Pagar</a>
+                        <a href="sumaproducto4 numeros.html" class="sumaproducto4" target="_blank">Suma y Producto de 4 Números</a>
+                        <a href="4numeros.html" class="btn" target="_blank">Suma y Producto (2+2)</a>
+                    </div>
+                </div>
+                
+                <div class="category">
+                    <h2>Ejercicios con Condicionales</h2>
+                    <div class="buttons">
+                        <a href="clave (1).html" class="btn" target="_blank">Verificación de Claves</a>
+                        <a href="promedionotas (1).html" class="btn" target="_blank">Promedio de Notas</a>
+                        <a href="ejercicio1 (2).html" class="btn" target="_blank">Comparación de Números</a>
+                        <a href="ejercicio2 (3).html" class="btn" target="_blank">Promedio de 3 Notas</a>
+                    </div>
+                </div>
+                
+                <div class="category">
+                    <h2>Más Ejercicios</h2>
+                    <div class="buttons">
+                        <a href="ejercicio3 (3).html" class="btn" target="_blank">Dígitos de un Número</a>
+                        <a href="ejercicio1 (3).html" class="btn" target="_blank">Número Mayor de 3</a>
+                        <a href="ejercicio2 (4).html" class="btn" target="_blank">Positivo, Negativo o Cero</a>
+                        <a href="ejercicio3 (4).html" class="btn" target="_blank">Cantidad de Cifras</a>
+                        <a href="ejercicio4 (2).html" class="btn" target="_blank">Nivel de Postulante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pestaña de Revistas -->
+        <div class="tab-content" id="revistas">
+            <div class="magazines-section">
+                <div class="magazine-card">
+                    <div class="magazine-header">
+                        <div class="magazine-icon">🎨</div>
+                        <h2>Revista CSS</h2>
+                        <p>Guía completa de estilos y diseño web</p>
+                    </div>
+                    <div class="magazine-content">
+                        <p>Esta revista cubre todos los aspectos fundamentales de CSS, desde conceptos básicos hasta técnicas avanzadas de diseño web.</p>
+                        
+                        <h3>Temas principales:</h3>
+                        <ul class="topics-list">
+                            <li>Fundamentos esenciales de CSS</li>
+                            <li>Selectores y jerarquía de estilos</li>
+                            <li>Modelo de caja y estructura</li>
+                            <li>Color, tipografía e iconografía</li>
+                            <li>Maquetación profesional</li>
+                            <li>Interacciones y animaciones</li>
+                            <li>Componentes UI avanzados</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <a href="revista2%20(2).docx" class="revista2%20" target="_blank">
+                                👁️ Abrir Revista CSS
+                            </a>
+                            <a href="revista2%20(2).docx" download class="revista">
+                                📥 Descargar Revista CSS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="magazine-card">
+                    <div class="magazine-header">
+                        <div class="magazine-icon">⚡</div>
+                        <h2>Revista JavaScript</h2>
+                        <p>Programación web interactiva</p>
+                    </div>
+                    <div class="magazine-content">
+                        <p>Explora el mundo de JavaScript con esta revista que abarca desde los fundamentos hasta conceptos avanzados de programación web.</p>
+                        
+                        <h3>Temas principales:</h3>
+                        <ul class="topics-list">
+                            <li>JavaScript básico y sintaxis</li>
+                            <li>Variables, operadores y condicionales</li>
+                            <li>Funciones y objetos</li>
+                            <li>Programación asíncrona</li>
+                            <li>Módulos y APIs web</li>
+                            <li>AJAX, JSON y jQuery</li>
+                            <li>Gráficos y ejemplos prácticos</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <a href="revista4.docx" class="revista4" target="_blank">
+                                👁️ Abrir Revista JavaScript
+                            </a>
+                            <a href="revista4.docx" download class="revista4">
+                                📥 Descargar Revista JavaScript
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 - Portafolio Web - Kevin Delgado - Universidad Tecnológica de Aguascalientes</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funcionalidad de pestañas
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remover clase activa de todas las pestañas y contenidos
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Agregar clase activa a la pestaña y contenido seleccionados
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Funcionalidad de actividades CSS
+            const activityButtons = document.querySelectorAll('.activity-btn');
+            const activityContent = document.querySelector('.activity-content');
+            
+            activityButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Remover la clase activa de todos los botones
+                    activityButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Agregar la clase activa al botón clickeado
+                    this.classList.add('active');
+                    
+                    // Mostrar el contenido del ejercicio seleccionado
+                    showExercise(targetId);
+                });
+            });
+            
+            function showExercise(exerciseId) {
+                let exerciseHTML = '';
+                
+                switch(exerciseId) {
+                    case 'ejercicio2':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 2 - Estilos en línea</h2>
+                            <div style="color: white; background-color: red; text-align: center; padding: 10px;">
+                                <h1>kevin ernesto</h1>
+                            </div>
+                            <div style="color: white; background-color: blue; text-align: center; padding: 10px;">
+                                <h2>delgado diaz</h2>
+                            </div>
+                            <div style="color: white; background-color: green; text-align: center; padding: 10px;">
+                                <h3>231189</h3>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio3':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 3 - Colores de fondo</h2>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 0.3); text-align: center; padding: 10px;">
+                                <h1>Este es un título H1 (rojo suave)</h1>
+                            </div>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 0.45); text-align: center; padding: 10px;">
+                                <h2>Este es un título H2</h2>
+                            </div>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 0.6); text-align: center; padding: 10px;">
+                                <h3>Este es un título H3</h3>
+                            </div>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 0.75); text-align: center; padding: 10px;">
+                                <h4>Este es un título H4</h4>
+                            </div>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 0.9); text-align: center; padding: 10px;">
+                                <h5>Este es un título H5</h5>
+                            </div>
+                            <div style="color: white; background-color: rgba(255, 0, 0, 1); text-align: center; padding: 10px;">
+                                <h6>Este es un título H6 (rojo oscuro)</h6>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio4':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 4 - Propiedades de fuentes</h2>
+                            <div style="font-size: 40px; font-family: Arial, sans-serif; color: black; text-align: center;">
+                                <h1>Encabezado H1</h1>
+                            </div>
+                            <div style="font-size: 30px; font-family: 'Arial Black', sans-serif; color: black; text-align: center;">
+                                <h2>Encabezado H2</h2>
+                            </div>
+                            <div style="font-size: 25px; font-family: 'Arial Narrow', sans-serif; color: black; text-align: center;">
+                                <h3>Encabezado H3</h3>
+                            </div>
+                            <div style="font-size: 20px; font-family: Verdana, sans-serif; color: black; text-align: center;">
+                                <h4>Encabezado H4</h4>
+                            </div>
+                            <div style="font-size: 15px; font-family: Tahoma, sans-serif; color: black; text-align: center;">
+                                <h5>Encabezado H5</h5>
+                            </div>
+                            <div style="font-size: 10px; font-family: 'Courier New', monospace; color: black; text-align: center;">
+                                <h6>Encabezado H6</h6>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio5':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 5 - Agrupación de elementos</h2>
+                            <div style="font-family: Arial, sans-serif; font-size: 16px; color: darkblue; text-align: left;">
+                                <h6>Esto es la prueba de un título en negrita (H6)</h6>
+                                <p>Título nivel 6 en texto normal debajo</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio6':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 6 - Reglas múltiples</h2>
+                            <div style="font-family: Arial, sans-serif; font-size: 12px; text-align: center;">
+                                <h6 style="color: blue;">tema 7</h6>
+                                <p style="color: #aaaaaa;">Este es un párrafo con texto en color gris claro y tamaño de letra 12px.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio7':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 7 - Propiedades de texto</h2>
+                            <div>
+                                <p style="color: green; text-align: center; text-decoration: none; font-size: 16px;">Primer párrafo: texto verde y centrado.</p>
+                                <p style="color: green; text-align: center; text-decoration: none; font-size: 16px;">Segundo párrafo: el mismo estilo aplicado.</p>
+                                <p style="color: green; text-align: center; text-decoration: none; font-size: 16px;">Tercer párrafo: siguiendo la regla de estilo definida.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio8':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 8 - Propiedades de texto</h2>
+                            <div>
+                                <h1 style="letter-spacing: 5px; word-spacing: 15px; text-transform: uppercase; color: black; text-align: center;">Este es un título H1</h1>
+                                <h2 style="letter-spacing: 3px; word-spacing: 10px; text-transform: uppercase; color: black; text-align: center;">Este es un título H2</h2>
+                                <h3 style="letter-spacing: 1px; word-spacing: 5px; text-transform: uppercase; color: black; text-align: center;">Este es un título H3</h3>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio9':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 9 - Herencia de estilos</h2>
+                            <div style="color: black; font-family: Verdana, sans-serif;">
+                                <h1 style="font-family: 'Times New Roman', serif; font-size: 36px; text-align: center;">Este es un título H1 (Times New Roman)</h1>
+                                <h2 style="font-family: 'Courier New', monospace; font-size: 30px; text-align: center;">Este es un título H2 (Courier)</h2>
+                                <h3 style="font-family: Arial, sans-serif; font-size: 24px; text-align: center;">Este es un título H3 (Arial)</h3>
+                                <p>Este es un párrafo que hereda la fuente y el color del body, es decir, Verdana y color negro.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio10':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 10 - Estilos por contexto</h2>
+                            <div>
+                                <h1>Encabezado 1 con un texto en <em style="color: #dddddd;">escala de gris claro</em></h1>
+                                <h2>Encabezado 2 con un texto en <em style="color: #cccccc;">escala de gris</em></h2>
+                                <h3>Encabezado 3 con un texto en <em style="color: #bbbbbb;">escala de gris</em></h3>
+                                <h4>Encabezado 4 con un texto en <em style="color: #aaaaaa;">escala de gris</em></h4>
+                                <h5>Encabezado 5 con un texto en <em style="color: #999999;">escala de gris</em></h5>
+                                <h6>Encabezado 6 con un texto en <em style="color: #888888;">escala de gris oscuro</em></h6>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio11':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 11 - Base de datos</h2>
+                            <div>
+                                <h1 style="color: navy;">Base de Datos</h1>
+                                <h2 style="color: navy;">Conceptos básicos</h2>
+                                <p>Una base de datos almacena sus datos en tablas.</p>
+                                <p>Una tabla es una estructura de datos que organiza los datos en columnas y filas; cada columna es un campo (o atributo) y cada fila, un registro. La intersección de una columna con una fila, contiene un dato específico, un solo valor.</p>
+                                <p>Cada registro contiene un dato por cada columna de la tabla. Cada campo (columna) debe tener un nombre. El nombre del campo hace referencia a la información que almacenará.</p>
+                                <p>Cada campo (columna) también debe definir el tipo de dato que almacenará.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio12':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 12 - Java</h2>
+                            <div>
+                                <h1 style="color: green; text-decoration: underline;">Estructuras repetitivas en Java</h1>
+                                <p>Hasta ahora hemos empleado estructuras <span style="color: green; text-decoration: underline;">SECUENCIALES</span> y <span style="color: green; text-decoration: underline;">CONDICIONALES</span>. Existe otro tipo de estructuras tan importantes como las anteriores que son las estructuras <span style="color: green; text-decoration: underline;">REPETITIVAS</span>.</p>
+                                <p>Las estructuras repetitivas son más <span style="color: green; text-decoration: line-through;">sencillas</span> complejas.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio13':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 13 - MySQL</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <div style="background-color: #696969; color: #fff; padding: 10px; font-size: 20px; font-weight: bold; margin: -15px -15px 15px -15px;">Gestor de base de datos MySQL</div>
+                                <p>SQL, Structure Query Language (Lenguaje de Consulta Estructurado) es un lenguaje de programacion para trabajar con base de datos relacionales como MySQL, Oracle, etc.</p>
+                                <p>MySQL es un interpretador de SQL, es un servidor de base de datos.</p>
+                                <p>MySQL permite crear base de datos y tablas, insertar datos, modificarlos, eliminarlos, ordenarlos, hacer consultas y realizar muchas operaciones, etc., resumiendo: administrar bases de datos.</p>
+                                <div style="text-align: center; margin-top: 20px;">
+                                    <a href="#" style="color: #4682b4; text-decoration: underline;">Tutorial de MySQL.</a>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio14':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 14 - Títulos</h2>
+                            <div>
+                                <div style="border: 2px solid blue; padding: 5px; margin: 10px 0; font-size: 24px; font-weight: bold; color: #0a0a0a;">Titulo nivel 1.</div>
+                                <div style="border: 2px dashed blue; padding: 5px; margin: 10px 0; font-size: 20px; font-weight: bold; color: #000000;">Titulo nivel 2.</div>
+                                <div style="border: 2px dotted blue; padding: 5px; margin: 10px 0; font-size: 16px; font-weight: bold; color: #060606;">Titulo nivel 3.</div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio15':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 15 - Bordes CSS</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <div style="background-color: #ffffcc; border: 2px dotted red; padding: 20px; text-align: center;">
+                                    <p style="font-size: 24px; font-weight: bold; margin: 0;">Prueba de estilos de bordes en css.</p>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio16':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 16 - Título con fondo</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <div style="background-color: #808080; padding: 15px; margin: -15px -15px 0 -15px; color: white;">
+                                    <h1 style="font-size: 24px; font-weight: bold; margin: 0; color: black;">Prueba de título</h1>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio17':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 17 - Títulos con borde</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <div style="padding: 10px 0; margin: 0; font-weight: bold; border-bottom: 1px solid #c0c0c0; background-color: #f5f5f5; font-size: 24px;">Titulo de primer nivel</div>
+                                <div style="padding: 10px 0; margin: 0; font-weight: bold; border-bottom: 1px solid #c0c0c0; background-color: #f5f5f5; font-size: 18px;">Titulo de segundo nivel</div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio18':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 18 - Listas ordenadas</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <ol style="list-style-type: decimal; font-weight: bold;">
+                                    <li>Pascal</li>
+                                    <li>C
+                                        <ol style="list-style-type: lower-roman; font-style: italic;">
+                                            <li>C++</li>
+                                            <li>Java</li>
+                                            <li>C#</li>
+                                        </ol>
+                                    </li>
+                                </ol>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio18_2':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 18.2 - Listas no ordenadas</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                <ul style="list-style-type: disc;">
+                                    <li>Pascal</li>
+                                    <li>C</li>
+                                    <li>C++</li>
+                                    <li>Java</li>
+                                    <li>C#</li>
+                                </ul>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio19':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 19 - Fondo de imagen</h2>
+                            <div style="border: 1px solid #c0c0c0; background-color: #fff; padding: 15px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); max-height: 80vh; overflow-y: auto;">
+                                <div style="padding: 10px; color: #fff; background-color: #000; margin: 10px 0;">
+                                    <p>Esto es una prueba de texto con fondo oscuro.</p>
+                                </div>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                                <p>Esto es una prueba de texto.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'ejercicio20':
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio 20 - CSS externo</h2>
+                            <div>
+                                <h1>Titulo de nivel 1</h1>
+                                <h2>Titulo de nivel 2</h2>
+                                <h3>Titulo de nivel 3</h3>
+                                <p>Este ejercicio normalmente usaría un archivo CSS externo, pero aquí se muestra directamente en la página.</p>
+                            </div>
+                        `;
+                        break;
+                        
+                    default:
+                        exerciseHTML = `
+                            <h2 class="exercise-title">Ejercicio no disponible</h2>
+                            <p>Este ejercicio aún no está implementado.</p>
+                        `;
+                }
+                
+                // Agregar el botón de regreso al inicio
+                exerciseHTML += `<button class="back-btn" onclick="resetView()">Volver al inicio</button>`;
+                
+                activityContent.innerHTML = exerciseHTML;
+            }
+            
+            // Función para restablecer la vista inicial
+            window.resetView = function() {
+                // Remover la clase activa de todos los botones
+                activityButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Restablecer el contenido inicial
+                activityContent.innerHTML = `
+                    <div class="activity-placeholder">
+                        <h2>Selecciona un ejercicio</h2>
+                        <p>Haz clic en cualquiera de los botones de arriba para ver el ejercicio correspondiente en esta área.</p>
+                    </div>
+                `;
+            };
+        });
+    </script>
+</body>
+</html>

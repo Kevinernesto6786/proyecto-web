@@ -1,0 +1,9 @@
+<script>
+function calcularDescuento(precio, descuento) {
+  return precio - (precio * descuento / 100);
+}
+let precio = parseFloat(prompt("Precio original del producto:"));
+let desc = parseFloat(prompt("Porcentaje de descuento:"));
+let precioFinal = calcularDescuento(precio, desc);
+alert(`El precio final del producto es: $${precioFinal.toFixed(2)}`);
+</script>

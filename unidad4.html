@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos de Aplicaciones Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-header {
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .card-body {
+            padding: 20px;
+            min-height: 180px;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Recursos de Aplicaciones Web</h1>
+            <p class="subtitle">Una colección de recursos sobre desarrollo, publicación y gestión de aplicaciones web</p>
+        </header>
+        
+        <div class="cards-container">
+            <!-- Tarjeta 1 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Publicación Local y Remota</h2>
+                </div>
+                <div class="card-body">
+                    <p>Explora los conceptos de publicación local usando localhost y servidores web, y la publicación remota en diferentes tipos de hosting como VPS, PaaS y servicios en la nube.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn" onclick="window.open('Publicación local y remota (1).pdf', '_blank')">Ver Recurso</button>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 2 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Manejo de Sesiones</h2>
+                </div>
+                <div class="card-body">
+                    <p>Aprende sobre el manejo de sesiones en aplicaciones web, cómo mantener el estado del usuario, implementar autenticación y proteger contra ataques comunes.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn" onclick="window.open('manejo de sesiones.pdf', '_blank')">Ver Recurso</button>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 3 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Bases de Datos</h2>
+                </div>
+                <div class="card-body">
+                    <p>Descubre el proceso de conexión a bases de datos, operaciones CRUD (Crear, Leer, Actualizar, Eliminar) y cómo integrar bases de datos en aplicaciones web.</p>
+                </div>
+                <div class="card-footer">
+                   <button class="btn" onclick="window.open('Bases de datos.pdf', '_blank')">Ver Recurso</button>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 4 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Clasificación de Medios de Publicación</h2>
+                </div>
+                <div class="card-body">
+                    <p>Conoce los diferentes modelos para publicar aplicaciones web, desde alojamiento propio (On-Premise) hasta servicios serverless y alojamiento estático.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn" onclick="window.open('Publicación local y remota (1).pdf', '_blank')">Ver Recurso</button>
+                </div>
+            </div>
+<!-- Tarjeta 6 -->
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-globe" style="margin-right: 10px;"></i>Proyecto Página Web</h2>
+    </div>
+    <div class="card-body">
+        <p><strong>Aplicación web práctica</strong> desarrollada por Gael y Kevin Ernesto como proyecto de desarrollo web.</p>
+        <div style="margin-top: 15px; padding: 10px; background-color: #f5f5f5; border-radius: 5px; font-family: monospace;">
+            <small><strong>Enlace:</strong> https://kevinernesto6786.github.io/proyecto-appw/</small>
+        </div>
+        <p style="margin-top: 15px; font-size: 14px; color: #555;">
+            <i class="fas fa-users" style="margin-right: 5px;"></i>
+            <strong>Desarrolladores:</strong> Gael y Kevin Ernesto
+        </p>
+    </div>
+    <div class="card-footer">
+        <button class="btn" onclick="window.open('https://kevinernesto6786.github.io/proyecto-appw/', '_blank')">
+            <i class="fas fa-external-link-alt" style="margin-right: 8px;"></i>Abrir Página Web
+        </button>
+    </div>
+</div>
+            
+            <!-- Tarjeta 5 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Métodos GET y POST</h2>
+                </div>
+                <div class="card-body">
+                    <p>Comprende los métodos HTTP GET y POST, sus diferencias, casos de uso y cómo implementarlos en aplicaciones web para la comunicación cliente-servidor.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn" onclick="window.open('Get - Post.pdf', '_blank')">Ver Recurso</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Recursos educativos sobre desarrollo de aplicaciones web - 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Aquí puedes agregar funcionalidad adicional si es necesario
+        console.log("Página de recursos de aplicaciones web cargada correctamente");
+    </script>
+</body>
+</html>
